@@ -1,0 +1,2 @@
+﻿reference_id,month,status,year_count,used_years,samples_per_year,sample_count,valid_bin_count,dry_intercept,dry_slope,dry_r2,dry_rmse,dry_mae,wet_intercept,wet_slope,wet_r2,wet_rmse,wet_mae,minimum_temperature_gap,fitted_ndvi_min,fitted_ndvi_max,warnings
+REF_07,7,SUCCESS,5,"2010,2016,2020,2022,2023",1000,5000,12,48.96706712531831,-17.33727869436621,0.9610669724040319,0.5365172345843786,0.42906828158403876,36.512006407491995,-9.924396093475481,0.8794030282149694,0.5650655055617573,0.5070803470945636,5.932838903976432,0.39494368347726583,0.87984960304999,

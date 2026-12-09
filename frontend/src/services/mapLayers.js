@@ -1,4 +1,3 @@
-
 export const MAP_CENTER = [
   16.75,
   107.05,
@@ -10,7 +9,9 @@ export const BASE_MAPS = {
   osm: {
     name: "OpenStreetMap",
     url:
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    // Identify the site to OSM without sending page paths or query parameters.
+    referrerPolicy: "strict-origin",
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   },

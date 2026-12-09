@@ -1,0 +1,31 @@
+{
+    "expected_months": 12,
+    "processed_months": 12,
+    "evaluated_months": 12,
+    "remaining_months": 0,
+    "successful_months": 6,
+    "low_coverage_months": 6,
+    "no_valid_pixel_months": 0,
+    "error_months": 0,
+    "processing_completeness_percent": 100.0,
+    "threshold_pass_percent": 50.0,
+    "mean_coverage_percent": 42.94981345088046,
+    "minimum_coverage_percent": 0.8097633578368771,
+    "maximum_coverage_percent": 91.5024058611536,
+    "quality_distribution": {
+        "LOW": 3,
+        "VERY_GOOD": 1,
+        "MODERATE": 5,
+        "VERY_LOW": 3
+    },
+    "low_coverage_periods": [
+        "2010-01",
+        "2010-03",
+        "2010-05",
+        "2010-06",
+        "2010-08",
+        "2010-11"
+    ],
+    "no_valid_pixel_periods": [],
+    "error_periods": []
+}

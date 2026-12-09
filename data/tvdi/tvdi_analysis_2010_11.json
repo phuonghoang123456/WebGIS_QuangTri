@@ -1,0 +1,51 @@
+{
+    "year": 2010,
+    "month": 11,
+    "period": "2010-11",
+    "sampling": {
+        "status": "INSUFFICIENT_SAMPLES",
+        "year": 2010,
+        "month": 11,
+        "period": "2010-11",
+        "start_date": "2010-11-01",
+        "end_date_exclusive": "2010-12-01",
+        "ndvi_source": "MODIS MOD13Q1",
+        "lst_source": "MODIS MOD11A2",
+        "crs": "SR-ORG:6974",
+        "scale_m": 926.6254331387497,
+        "minimum_ndvi": 0.1,
+        "maximum_ndvi": 1.0,
+        "total_area_km2": 4799.726003564219,
+        "joint_valid_area_km2": 38.866422453431376,
+        "eligible_area_km2": 38.866422453431376,
+        "joint_coverage_percent": 0.8097633578368771,
+        "eligible_coverage_percent": 0.8097633578368771,
+        "eligible_pixel_count": 46,
+        "maximum_samples": 4500,
+        "sample_count": 36,
+        "minimum_sample_count": 300,
+        "random_seed": 42,
+        "statistics": {
+            "ndvi_min": 0.39786917094613283,
+            "ndvi_max": 0.8314937566515271,
+            "ndvi_mean": 0.7272847250553475,
+            "ndvi_std": 0.08127554457200344,
+            "lst_min": 25.372857142857185,
+            "lst_max": 26.870000000000005,
+            "lst_mean": 26.13404761904765,
+            "lst_std": 0.3069677426234505
+        },
+        "warnings": [
+            "Joint coverage below 50 percent",
+            "Insufficient samples for preliminary edge fitting"
+        ]
+    },
+    "regression": null,
+    "sample_statistics": null,
+    "spatial_statistics": null,
+    "warnings": [
+        "Joint coverage below 50 percent",
+        "Insufficient samples for preliminary edge fitting"
+    ],
+    "status": "INSUFFICIENT_SAMPLES"
+}

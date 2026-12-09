@@ -1,5 +1,6 @@
-﻿
-from flask import Blueprint, jsonify, request
+
+from backend.routes.date_range import parse_period, end_exclusive
+from flask import Blueprint, current_app, jsonify, request
 
 from backend.services.lst_service import (
     get_lst_tile,
@@ -28,24 +29,24 @@ def parse_year():
 @lst_bp.get("/api/lst/tiles")
 def lst_tiles():
     try:
-        year = parse_year()
-        return jsonify(get_lst_tile(year))
+        start, end = parse_period()
+        return jsonify(get_lst_tile(start.year, start.isoformat(), end_exclusive(end)))
 
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
 
     except Exception as exc:
-        return jsonify(error=str(exc)), 500
+        return jsonify(error="Không thể lấy dữ liệu từ dịch vụ. Hãy kiểm tra cấu hình GEE và thử lại."), 503
 
 
 @lst_bp.get("/api/lst/statistics")
 def lst_statistics():
     try:
-        year = parse_year()
-        return jsonify(get_lst_statistics(year))
+        start, end = parse_period()
+        return jsonify(get_lst_statistics(start.year, start.isoformat(), end_exclusive(end)))
 
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
 
     except Exception as exc:
-        return jsonify(error=str(exc)), 500
+        return jsonify(error="Không thể lấy dữ liệu từ dịch vụ. Hãy kiểm tra cấu hình GEE và thử lại."), 503

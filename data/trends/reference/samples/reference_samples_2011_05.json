@@ -1,0 +1,11 @@
+{
+    "year": 2011,
+    "month": 5,
+    "period": "2011-05",
+    "status": "SUCCESS",
+    "source_status": "SUCCESS",
+    "sample_count": 4059,
+    "joint_coverage_percent": 90.55895591810109,
+    "scale_m": 926.6254331387497,
+    "random_seed": 42
+}

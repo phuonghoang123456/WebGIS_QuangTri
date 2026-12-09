@@ -1,0 +1,11 @@
+{
+    "year": 2020,
+    "month": 7,
+    "period": "2020-07",
+    "status": "SUCCESS",
+    "source_status": "SUCCESS",
+    "sample_count": 2968,
+    "joint_coverage_percent": 66.22452740942829,
+    "scale_m": 926.6254331387497,
+    "random_seed": 42
+}

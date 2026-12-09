@@ -1,0 +1,22 @@
+{
+    "reference_id": "REF_10",
+    "month": 10,
+    "reference_start_year": 2010,
+    "reference_end_year": 2025,
+    "configuration_id": "C05_S01",
+    "candidate_years": [
+        2010,
+        2019,
+        2024
+    ],
+    "used_years": [],
+    "excluded_periods": [],
+    "year_count": 0,
+    "samples_per_year": 0,
+    "sample_count": 0,
+    "regression": null,
+    "status": "INSUFFICIENT_YEARS",
+    "warnings": [
+        "Fewer than five eligible years"
+    ]
+}

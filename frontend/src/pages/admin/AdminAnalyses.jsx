@@ -7,6 +7,7 @@ const TYPE_COLORS = {
   LST:     "badge-amber",
   TVDI:    "badge-red",
   CLIMATE: "badge-blue",
+  COMPARISON: "badge-purple",
 };
 
 export default function AdminAnalyses() {
@@ -35,7 +36,7 @@ export default function AdminAnalyses() {
       <div className="page-header">
         <div>
           <h1>Lịch sử phân tích</h1>
-          <p>Theo dõi các lượt phân tích NDVI, LST, TVDI và khí hậu của người dùng.</p>
+          <p>Theo dõi các lượt phân tích NDVI, LST, TVDI, khí hậu và so sánh hai kỳ của người dùng.</p>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -113,7 +114,7 @@ export default function AdminAnalyses() {
                   </td>
                   <td>
                     <span className={`badge ${TYPE_COLORS[type] || "badge-gray"}`}>
-                      {type}
+                      {type === "COMPARISON" ? "SO SÁNH" : type}
                     </span>
                   </td>
                   <td style={{ fontSize: 13, color: "var(--gray-600)" }}>

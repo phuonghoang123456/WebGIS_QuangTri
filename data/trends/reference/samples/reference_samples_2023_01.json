@@ -1,0 +1,11 @@
+{
+    "year": 2023,
+    "month": 1,
+    "period": "2023-01",
+    "status": "SUCCESS",
+    "source_status": "SUCCESS",
+    "sample_count": 4332,
+    "joint_coverage_percent": 97.25525349358658,
+    "scale_m": 926.6254331387497,
+    "random_seed": 42
+}

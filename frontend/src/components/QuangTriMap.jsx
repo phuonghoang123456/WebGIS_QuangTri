@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 
 import {
@@ -60,9 +59,10 @@ function BaseMapLayer({ baseMap }) {
 
   return (
     <TileLayer
-      key={baseMap}
+      key={`${baseMap}-${selectedBaseMap.referrerPolicy || "no-referrer"}`}
       url={selectedBaseMap.url}
       attribution={selectedBaseMap.attribution}
+      referrerPolicy={selectedBaseMap.referrerPolicy || "no-referrer"}
       maxZoom={19}
       tileSize={256}
       keepBuffer={6}

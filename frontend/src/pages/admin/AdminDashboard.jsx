@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
   Activity,
   FileDown,
@@ -11,7 +13,12 @@ import {
   CloudRain,
   TrendingUp,
 } from "lucide-react";
+
 import api from "../../services/api";
+
+// ================================
+// CẤU HÌNH THẺ THỐNG KÊ
+// ================================
 
 const METRIC_CONFIG = [
   {
@@ -76,29 +83,59 @@ const METRIC_CONFIG = [
   },
 ];
 
+// ================================
+// DASHBOARD QUẢN TRỊ
+// ================================
+
 export default function AdminDashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
+  // ================================
+  // LẤY DỮ LIỆU THỐNG KÊ
+  // ================================
+
   useEffect(() => {
     let active = true;
 
-    api.get("/api/admin/usage/summary")
-      .then((res) => { if (active) { setData(res.data); setLoading(false); } })
-      .catch((err) => { if (active) { setError(err.message); setLoading(false); } });
+    api
+      .get("/api/admin/usage/summary")
+      .then((res) => {
+        if (active) {
+          setData(res.data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.message);
+          setLoading(false);
+        }
+      });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
     <div className="page">
-      {/* Page header */}
+
+      {/* ==========================
+          TIÊU ĐỀ TRANG
+      ========================== */}
+
       <div className="page-header">
         <div>
           <h1>Dashboard quản trị</h1>
-          <p>Thống kê tổng quan hoạt động hệ thống WebGIS Quảng Trị</p>
+
+          <p>
+            Thống kê tổng quan hoạt động hệ thống
+            WebGIS Quảng Trị
+          </p>
         </div>
+
         <span
           style={{
             display: "inline-flex",
@@ -117,25 +154,40 @@ export default function AdminDashboard() {
         </span>
       </div>
 
-      {/* Error */}
+      {/* ==========================
+          THÔNG BÁO LỖI
+      ========================== */}
+
       {error && (
-        <div className="notice notice-error" role="alert">
+        <div
+          className="notice notice-error"
+          role="alert"
+        >
           {error}
         </div>
       )}
 
-      {/* Loading */}
+      {/* ==========================
+          TRẠNG THÁI ĐANG TẢI
+      ========================== */}
+
       {loading && !error && (
-        <div className="notice">Đang tải dữ liệu thống kê...</div>
+        <div className="notice">
+          Đang tải dữ liệu thống kê...
+        </div>
       )}
 
-      {/* Metric cards */}
+      {/* ==========================
+          CÁC THẺ THỐNG KÊ
+      ========================== */}
+
       {data && (
         <div className="admin-metrics">
           {METRIC_CONFIG.map((cfg) => {
             const value = cfg.byType
               ? (data.by_type?.[cfg.key] ?? 0)
               : (data[cfg.key] ?? 0);
+
             const Icon = cfg.icon;
 
             return (
@@ -144,21 +196,31 @@ export default function AdminDashboard() {
                 to={cfg.link}
                 className="admin-metric"
               >
-                <div className={`stat-card-icon ${cfg.color}`}>
+                <div
+                  className={`stat-card-icon ${cfg.color}`}
+                >
                   <Icon size={20} />
                 </div>
+
                 <span>{cfg.title}</span>
-                <strong>{value.toLocaleString("vi-VN")}</strong>
+
+                <strong>
+                  {value.toLocaleString("vi-VN")}
+                </strong>
               </Link>
             );
           })}
         </div>
       )}
 
-      {/* Quick links */}
+      {/* ==========================
+          TRUY CẬP NHANH
+      ========================== */}
+
       {data && (
         <div className="panel">
           <h2>Truy cập nhanh</h2>
+
           <div
             style={{
               display: "flex",
@@ -167,16 +229,26 @@ export default function AdminDashboard() {
             }}
           >
             {[
-              { to: "/admin/users",    label: "Quản lý tài khoản" },
-              { to: "/admin/analyses", label: "Lịch sử phân tích" },
-              { to: "/admin/exports",  label: "Lịch sử xuất CSV" },
-              { to: "/admin/articles", label: "Duyệt bài báo" },
+              {
+                to: "/admin/users",
+                label: "Quản lý tài khoản",
+              },
+              {
+                to: "/admin/analyses",
+                label: "Lịch sử phân tích",
+              },
+              {
+                to: "/admin/exports",
+                label: "Lịch sử xuất CSV",
+              },
             ].map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 className="btn btn-ghost"
-                style={{ textDecoration: "none" }}
+                style={{
+                  textDecoration: "none",
+                }}
               >
                 {item.label} →
               </Link>

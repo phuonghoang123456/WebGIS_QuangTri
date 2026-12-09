@@ -31,10 +31,12 @@ export function AuthProvider({ children }) {
         const currentUser =
           response.data.user ?? response.data;
 
-        if (active) setUser(currentUser);
+        if (active && sessionStorage.getItem("access_token") === token) setUser(currentUser);
       } catch {
-        sessionStorage.removeItem("access_token");
-        if (active) setUser(null);
+        if (active && sessionStorage.getItem("access_token") === token) {
+          sessionStorage.removeItem("access_token");
+          setUser(null);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -82,6 +84,11 @@ export function AuthProvider({ children }) {
     return saveSession(response);
   }
 
+  function clearSession() {
+    sessionStorage.removeItem("access_token");
+    setUser(null);
+  }
+
   async function logout() {
     try {
       if (sessionStorage.getItem("access_token")) {
@@ -106,6 +113,7 @@ export function AuthProvider({ children }) {
         login,
         loginWithGoogle,
         logout,
+        clearSession,
       }}
     >
       {children}

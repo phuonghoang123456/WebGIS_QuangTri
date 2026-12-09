@@ -1,0 +1,287 @@
+
+/* ==========================================
+   WEBGIS QUANG TRI - OTP AUTHENTICATION
+========================================== */
+
+
+/* REGISTRATION STEPS */
+
+.webgis-otp-steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 16px 12px;
+  border: 1px solid #e3ece7;
+  border-radius: 12px;
+  background: #f8fbf9;
+}
+
+.webgis-otp-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #91a19b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.webgis-otp-step.active {
+  color: #078a5c;
+}
+
+.webgis-otp-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e8eeeb;
+  color: #8a9c93;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.webgis-otp-step.active .webgis-otp-step-number {
+  background: #078a5c;
+  color: #ffffff;
+}
+
+.webgis-otp-step-line {
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: #d6e3dc;
+}
+
+
+/* EMAIL INFORMATION */
+
+.webgis-otp-email {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #cbe9da;
+  border-radius: 12px;
+  background: #effaf4;
+  color: #087a50;
+}
+
+.webgis-otp-email > svg {
+  flex-shrink: 0;
+}
+
+.webgis-otp-email > div {
+  min-width: 0;
+}
+
+.webgis-otp-email span {
+  display: block;
+  margin-bottom: 6px;
+  color: #608074;
+  font-size: 12px;
+}
+
+.webgis-otp-email strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #076846;
+  font-size: 14px;
+}
+
+
+/* OTP INPUT */
+
+.webgis-otp-input {
+  min-height: 72px;
+  padding: 0 18px;
+}
+
+.webgis-otp-input input {
+  height: 70px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.webgis-otp-input input::placeholder {
+  color: #c0cec7;
+  font-weight: 500;
+}
+
+.webgis-otp-hint {
+  margin: 0;
+  color: #81918a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* COUNTDOWN */
+
+.webgis-otp-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #078a5c;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.webgis-otp-countdown.expired {
+  color: #b42318;
+}
+
+
+/* RESEND BUTTON */
+
+.webgis-otp-resend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #71808a;
+  font-size: 13px;
+}
+
+.webgis-otp-resend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #078a5c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.webgis-otp-resend button:disabled {
+  color: #a3afa9;
+  cursor: not-allowed;
+}
+
+
+/* BACK BUTTON */
+
+.webgis-otp-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #dce7e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #5d756a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.webgis-otp-back:hover:not(:disabled) {
+  border-color: #078a5c;
+  color: #078a5c;
+}
+
+.webgis-otp-back:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* VERIFICATION NOTICE */
+
+.webgis-otp-verification-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #f0dfb4;
+  border-radius: 12px;
+  background: #fffbef;
+  color: #8a6115;
+}
+
+.webgis-otp-verification-notice > svg {
+  flex-shrink: 0;
+}
+
+.webgis-otp-verification-notice strong {
+  display: block;
+  font-size: 13px;
+}
+
+.webgis-otp-verification-notice p {
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.webgis-otp-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #078a5c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+
+/* VERIFICATION PAGE ICON */
+
+.webgis-otp-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  background: #e8f8ef;
+  color: #078a5c;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .webgis-otp-steps {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .webgis-otp-step {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .webgis-otp-step-number {
+    width: 25px;
+    height: 25px;
+  }
+
+  .webgis-otp-input input {
+    font-size: 25px;
+    letter-spacing: 7px;
+  }
+
+  .webgis-otp-email {
+    padding: 14px;
+  }
+}

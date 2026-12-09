@@ -34,7 +34,7 @@
       rgba(5, 39, 35, 0.40) 40%,
       rgba(4, 31, 28, 0.88) 100%
     ),
-    url("/images/quangtri_home.jpg");
+    url("../assets/hero.png");
 
   background-size: cover;
   background-position: center;
@@ -481,3 +481,14 @@
 .webgis-google-login .webgis-auth-alert {
   margin-top: 12px;
 }
+
+.webgis-auth-forgot { align-self: flex-end; font-size: 14px; font-weight: 600; }
+.webgis-recovery { min-height: 100vh; padding: 42px 20px; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at top left, #d8f2e5, transparent 60%), #f0f6f5; }
+.webgis-recovery-card { width: 100%; max-width: 520px; padding: clamp(24px, 5vw, 44px); border: 1px solid #dce9e4; border-radius: 22px; background: #fff; box-shadow: 0 18px 60px #123a2e12; }
+.webgis-recovery-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 32px; color: #0e6749; font-size: 19px; }
+.webgis-recovery-card h1 { color: #163c32; font-size: 30px; margin-bottom: 12px; }
+.webgis-recovery-card > p { color: #586e67; line-height: 1.75; margin-bottom: 24px; font-size: 14px; }
+.webgis-recovery-card .webgis-recovery-hint { margin: 24px 0; font-size: 13px; }
+.webgis-recovery-back { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.webgis-recovery-login { margin: 22px 0 0; text-decoration: none; color: white; }
+.webgis-recovery-login:hover { color: white; text-decoration: none; }

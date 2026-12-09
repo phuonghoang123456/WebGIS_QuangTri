@@ -7,6 +7,7 @@ const TYPE_COLORS = {
   LST:     "badge-amber",
   TVDI:    "badge-red",
   CLIMATE: "badge-blue",
+  COMPARISON: "badge-purple",
 };
 
 export default function AdminExports() {
@@ -113,7 +114,7 @@ export default function AdminExports() {
                   </td>
                   <td>
                     <span className={`badge ${TYPE_COLORS[type] || "badge-gray"}`}>
-                      {type}
+                      {type === "COMPARISON" ? "SO SÁNH" : type}
                     </span>
                   </td>
                   <td style={{ fontSize: 13, color: "var(--gray-600)" }}>

@@ -1,0 +1,28 @@
+{
+    "year": 2022,
+    "month": 10,
+    "period": "2022-10",
+    "reference_id": "REF_10",
+    "reference_status": "INSUFFICIENT_YEARS",
+    "configuration_id": "C05_S01",
+    "joint_coverage_percent": 0.0,
+    "tvdi_mean": null,
+    "tvdi_min": null,
+    "tvdi_max": null,
+    "tvdi_std_dev": null,
+    "tvdi_coverage_percent": null,
+    "tvdi_valid_area_km2": null,
+    "tvdi_missing_area_km2": null,
+    "total_area_km2": null,
+    "clipped_area_percent": null,
+    "severe_drought_area_km2": null,
+    "severe_drought_percent_valid": null,
+    "severe_drought_percent_total": null,
+    "tvdi_valid": false,
+    "classes": [],
+    "status": "NO_VALID_REFERENCE",
+    "warnings": [
+        "Monthly reference is unavailable"
+    ],
+    "reference_signature": "fe09eb28b70664a3972e3db1c09f77c37679b05d35f0ab4e1c18dd7560bd65bc"
+}

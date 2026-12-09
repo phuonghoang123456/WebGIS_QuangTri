@@ -60,6 +60,26 @@ class User(db.Model):
         server_default=db.true(),
     )
 
+    # =====================================
+    # EMAIL VERIFICATION
+    # =====================================
+
+    email_verified = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False,
+        server_default=db.false(),
+    )
+
+    email_verified_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=True,
+    )
+
+    # =====================================
+    # SESSION SECURITY
+    # =====================================
+
     token_version = db.Column(
         db.Integer,
         nullable=False,
@@ -80,6 +100,10 @@ class User(db.Model):
         ),
     )
 
+    # =====================================
+    # PASSWORD SECURITY
+    # =====================================
+
     def set_password(self, password):
         self.password_hash = generate_password_hash(
             password,
@@ -98,21 +122,55 @@ class User(db.Model):
             password,
         )
 
+    # =====================================
+    # EMAIL VERIFICATION METHODS
+    # =====================================
+
+    def mark_email_verified(self):
+        self.email_verified = True
+        self.email_verified_at = utc_now()
+
+    def clear_email_verification(self):
+        self.email_verified = False
+        self.email_verified_at = None
+
+    # =====================================
+    # SESSION MANAGEMENT
+    # =====================================
+
     def revoke_sessions(self):
-        self.token_version += 1
+        self.token_version = User.token_version + 1
+
+    # =====================================
+    # SERIALIZATION
+    # =====================================
 
     def to_dict(self):
         return {
             "id": self.id,
+
             "username": self.username,
+
             "email": self.email,
+
             "role": self.role,
+
             "is_active": self.is_active,
+
+            "email_verified": self.email_verified,
+
+            "email_verified_at": (
+                self.email_verified_at.isoformat()
+                if self.email_verified_at
+                else None
+            ),
+
             "auth_provider": (
                 "google"
                 if self.google_sub and not self.password_hash
                 else "local"
             ),
+
             "created_at": (
                 self.created_at.isoformat()
                 if self.created_at

@@ -1,5 +1,5 @@
 ﻿
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from backend.routes.date_range import (
     parse_period,
     end_exclusive,
@@ -29,7 +29,7 @@ def dashboard_statistics():
         return jsonify(error=str(exc)), 400
 
     except Exception:
-        statistics_bp.logger.exception(
+        current_app.logger.exception(
             "Dashboard analysis failed"
         )
         return jsonify(
@@ -62,7 +62,7 @@ def index_statistics():
         return jsonify(error=str(exc)), 400
 
     except Exception:
-        statistics_bp.logger.exception(
+        current_app.logger.exception(
             "Index statistics failed"
         )
         return jsonify(
@@ -71,3 +71,58 @@ def index_statistics():
                 "Kiểm tra log Backend."
             )
         ), 500
+    
+# ==========================================
+# MONTHLY STATISTICS API
+# ==========================================
+
+from backend.services.monthly_statistics_service import (
+    get_monthly_statistics,
+)
+
+from backend.security.permissions import login_required
+
+
+@statistics_bp.get("/api/statistics/monthly")
+@login_required
+def monthly_statistics():
+    try:
+        start, end = parse_period()
+
+        index = request.args.get(
+            "index", "ndvi"
+        ).strip().lower()
+
+        result = get_monthly_statistics(
+            index=index,
+            start=start,
+            end=end,
+        )
+
+        if result["summary"]["available_months"] == 0:
+            return jsonify({
+                "error": (
+                    "Không có dữ liệu hợp lệ "
+                    "trong khoảng thời gian đã chọn."
+                ),
+                "result": result,
+            }), 503
+
+        return jsonify(result), 200
+
+    except ValueError as error:
+        return jsonify({
+            "error": str(error),
+        }), 400
+
+    except Exception:
+        current_app.logger.exception(
+            "Monthly statistics failed"
+        )
+
+        return jsonify({
+            "error": (
+                "Không thể tính thống kê theo tháng. "
+                "Hãy kiểm tra Google Earth Engine."
+            ),
+        }), 503

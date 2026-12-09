@@ -1,0 +1,145 @@
+{
+    "year": 2011,
+    "month": 6,
+    "period": "2011-06",
+    "reference_id": "REF_06",
+    "reference_status": "SUCCESS",
+    "configuration_id": "C05_S01",
+    "joint_coverage_percent": 69.13314164757841,
+    "tvdi_mean": 0.24698085513355453,
+    "tvdi_min": 0,
+    "tvdi_max": 1,
+    "tvdi_std_dev": 0.23913311625516934,
+    "tvdi_coverage_percent": 67.98711768875292,
+    "tvdi_valid_area_km2": 3263.195366780883,
+    "tvdi_missing_area_km2": 1536.5306367833366,
+    "total_area_km2": 4799.726003564219,
+    "clipped_area_percent": 25.947014800646524,
+    "severe_drought_area_km2": 90.65168470416667,
+    "severe_drought_percent_valid": 2.778003598160102,
+    "severe_drought_percent_total": 1.8886845756788992,
+    "tvdi_valid": true,
+    "classes": [
+        {
+            "id": 1,
+            "name": "Rất ẩm",
+            "min": 0.0,
+            "max": 0.2,
+            "color": "#15803d",
+            "area_km2": 1609.1395658350484,
+            "percent_valid_area": 49.311775268376046,
+            "percent_total_area": 33.52565468612418
+        },
+        {
+            "id": 2,
+            "name": "Ẩm",
+            "min": 0.2,
+            "max": 0.4,
+            "color": "#84cc16",
+            "area_km2": 816.5567963578432,
+            "percent_valid_area": 25.023227376158303,
+            "percent_total_area": 17.012571045752985
+        },
+        {
+            "id": 3,
+            "name": "Bình thường",
+            "min": 0.4,
+            "max": 0.6,
+            "color": "#eab308",
+            "area_km2": 567.3731323933822,
+            "percent_valid_area": 17.38704149218903,
+            "percent_total_area": 11.820948361886858
+        },
+        {
+            "id": 4,
+            "name": "Khô hạn",
+            "min": 0.6,
+            "max": 0.8,
+            "color": "#f97316",
+            "area_km2": 179.47418749044118,
+            "percent_valid_area": 5.499952265116479,
+            "percent_total_area": 3.739259019309973
+        },
+        {
+            "id": 5,
+            "name": "Khô hạn nghiêm trọng",
+            "min": 0.8,
+            "max": 1.0,
+            "color": "#dc2626",
+            "area_km2": 90.65168470416667,
+            "percent_valid_area": 2.778003598160102,
+            "percent_total_area": 1.8886845756788992
+        }
+    ],
+    "status": "SUCCESS",
+    "warnings": [],
+    "spatial_statistics": {
+        "status": "SUCCESS",
+        "total_area_km2": 4799.726003564219,
+        "valid_area_km2": 3263.195366780883,
+        "missing_area_km2": 1536.5306367833366,
+        "coverage_percent": 67.98711768875292,
+        "mean": 0.24698085513355453,
+        "min": 0,
+        "max": 1,
+        "std_dev": 0.23913311625516934,
+        "raw_min": -0.8186233856025233,
+        "raw_max": 1.3185481277532962,
+        "below_zero_area_km2": 822.7410905426473,
+        "above_one_area_km2": 23.96069425,
+        "clipped_area_percent": 25.947014800646524,
+        "classes": [
+            {
+                "id": 1,
+                "name": "Rất ẩm",
+                "min": 0.0,
+                "max": 0.2,
+                "color": "#15803d",
+                "area_km2": 1609.1395658350484,
+                "percent_valid_area": 49.311775268376046,
+                "percent_total_area": 33.52565468612418
+            },
+            {
+                "id": 2,
+                "name": "Ẩm",
+                "min": 0.2,
+                "max": 0.4,
+                "color": "#84cc16",
+                "area_km2": 816.5567963578432,
+                "percent_valid_area": 25.023227376158303,
+                "percent_total_area": 17.012571045752985
+            },
+            {
+                "id": 3,
+                "name": "Bình thường",
+                "min": 0.4,
+                "max": 0.6,
+                "color": "#eab308",
+                "area_km2": 567.3731323933822,
+                "percent_valid_area": 17.38704149218903,
+                "percent_total_area": 11.820948361886858
+            },
+            {
+                "id": 4,
+                "name": "Khô hạn",
+                "min": 0.6,
+                "max": 0.8,
+                "color": "#f97316",
+                "area_km2": 179.47418749044118,
+                "percent_valid_area": 5.499952265116479,
+                "percent_total_area": 3.739259019309973
+            },
+            {
+                "id": 5,
+                "name": "Khô hạn nghiêm trọng",
+                "min": 0.8,
+                "max": 1.0,
+                "color": "#dc2626",
+                "area_km2": 90.65168470416667,
+                "percent_valid_area": 2.778003598160102,
+                "percent_total_area": 1.8886845756788992
+            }
+        ]
+    },
+    "reference_signature": "fe09eb28b70664a3972e3db1c09f77c37679b05d35f0ab4e1c18dd7560bd65bc"
+}

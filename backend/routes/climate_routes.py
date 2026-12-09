@@ -1,7 +1,7 @@
 ﻿from backend.routes.date_range import parse_period
 from backend.services.climate_service import get_climate_period, get_climate_period_summary
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 
 from backend.services.climate_service import (
     get_climate_monthly,
@@ -50,10 +50,8 @@ def climate_monthly():
             error=str(exc)
         ), 400
 
-    except Exception as exc:
-        return jsonify(
-            error=str(exc)
-        ), 500
+    except Exception:
+        return jsonify(error="Không thể lấy dữ liệu GEE. Hãy kiểm tra cấu hình và thử lại."), 503
 
 
 @climate_bp.get(
@@ -72,7 +70,5 @@ def climate_summary():
             error=str(exc)
         ), 400
 
-    except Exception as exc:
-        return jsonify(
-            error=str(exc)
-        ), 500
+    except Exception:
+        return jsonify(error="Không thể lấy dữ liệu GEE. Hãy kiểm tra cấu hình và thử lại."), 503

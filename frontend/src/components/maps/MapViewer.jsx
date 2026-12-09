@@ -96,7 +96,7 @@ function SatelliteLayer({
       maxZoom={19}
       maxNativeZoom={13}
       zIndex={350}
-      attribution="Google Earth Engine / Landsat"
+      attribution="Google Earth Engine / MODIS"
     />
   );
 }

@@ -1,0 +1,11 @@
+{
+    "year": 2025,
+    "month": 11,
+    "period": "2025-11",
+    "status": "SUCCESS",
+    "source_status": "SUCCESS",
+    "sample_count": 3138,
+    "joint_coverage_percent": 70.5989666251695,
+    "scale_m": 926.6254331387497,
+    "random_seed": 42
+}

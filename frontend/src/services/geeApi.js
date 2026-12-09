@@ -1,4 +1,4 @@
-﻿
+
 import { apiGet } from "./api";
 
 export const SUPPORTED_INDICES = [
@@ -26,11 +26,11 @@ function validateYear(year) {
 
   if (
     !Number.isInteger(value) ||
-    value < 2013 ||
+    value < 2010 ||
     value > 2025
   ) {
     throw new Error(
-      "Năm phải nằm trong khoảng 2013–2025."
+      "Năm phải nằm trong khoảng 2010–2025."
     );
   }
 

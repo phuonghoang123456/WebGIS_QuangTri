@@ -1,0 +1,674 @@
+[
+  {
+    "indicator": "temperature_c",
+    "year": 2010,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2011,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2012,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2013,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2014,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2015,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2016,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2017,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2018,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2019,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2020,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2021,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2022,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2023,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2024,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "temperature_c",
+    "year": 2025,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2010,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2011,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2012,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2013,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2014,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2015,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2016,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2017,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2018,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2019,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2020,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2021,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2022,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2023,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2024,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "rainfall_mm",
+    "year": 2025,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2010,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2011,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2012,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2013,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2014,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2015,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2016,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2017,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2018,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2019,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2020,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2021,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2022,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2023,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2024,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "soil_moisture",
+    "year": 2025,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2010,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2011,
+    "valid_months": 6,
+    "missing_months": 6,
+    "coverage_percent": 50.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2012,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2013,
+    "valid_months": 6,
+    "missing_months": 6,
+    "coverage_percent": 50.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2014,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2015,
+    "valid_months": 11,
+    "missing_months": 1,
+    "coverage_percent": 91.66666666666667
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2016,
+    "valid_months": 6,
+    "missing_months": 6,
+    "coverage_percent": 50.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2017,
+    "valid_months": 9,
+    "missing_months": 3,
+    "coverage_percent": 75.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2018,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2019,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2020,
+    "valid_months": 9,
+    "missing_months": 3,
+    "coverage_percent": 75.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2021,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2022,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2023,
+    "valid_months": 6,
+    "missing_months": 6,
+    "coverage_percent": 50.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2024,
+    "valid_months": 6,
+    "missing_months": 6,
+    "coverage_percent": 50.0
+  },
+  {
+    "indicator": "ndvi_mean",
+    "year": 2025,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2010,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2011,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2012,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2013,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2014,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2015,
+    "valid_months": 12,
+    "missing_months": 0,
+    "coverage_percent": 100.0
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2016,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2017,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2018,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2019,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2020,
+    "valid_months": 10,
+    "missing_months": 2,
+    "coverage_percent": 83.33333333333333
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2021,
+    "valid_months": 6,
+    "missing_months": 6,
+    "coverage_percent": 50.0
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2022,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2023,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2024,
+    "valid_months": 9,
+    "missing_months": 3,
+    "coverage_percent": 75.0
+  },
+  {
+    "indicator": "lst_mean",
+    "year": 2025,
+    "valid_months": 8,
+    "missing_months": 4,
+    "coverage_percent": 66.66666666666667
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2010,
+    "valid_months": 3,
+    "missing_months": 9,
+    "coverage_percent": 25.0
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2011,
+    "valid_months": 3,
+    "missing_months": 9,
+    "coverage_percent": 25.0
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2012,
+    "valid_months": 4,
+    "missing_months": 8,
+    "coverage_percent": 33.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2013,
+    "valid_months": 3,
+    "missing_months": 9,
+    "coverage_percent": 25.0
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2014,
+    "valid_months": 1,
+    "missing_months": 11,
+    "coverage_percent": 8.333333333333334
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2015,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2016,
+    "valid_months": 6,
+    "missing_months": 6,
+    "coverage_percent": 50.0
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2017,
+    "valid_months": 4,
+    "missing_months": 8,
+    "coverage_percent": 33.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2018,
+    "valid_months": 5,
+    "missing_months": 7,
+    "coverage_percent": 41.666666666666664
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2019,
+    "valid_months": 4,
+    "missing_months": 8,
+    "coverage_percent": 33.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2020,
+    "valid_months": 7,
+    "missing_months": 5,
+    "coverage_percent": 58.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2021,
+    "valid_months": 4,
+    "missing_months": 8,
+    "coverage_percent": 33.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2022,
+    "valid_months": 5,
+    "missing_months": 7,
+    "coverage_percent": 41.666666666666664
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2023,
+    "valid_months": 4,
+    "missing_months": 8,
+    "coverage_percent": 33.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2024,
+    "valid_months": 4,
+    "missing_months": 8,
+    "coverage_percent": 33.333333333333336
+  },
+  {
+    "indicator": "tvdi_mean",
+    "year": 2025,
+    "valid_months": 5,
+    "missing_months": 7,
+    "coverage_percent": 41.666666666666664
+  }
+]

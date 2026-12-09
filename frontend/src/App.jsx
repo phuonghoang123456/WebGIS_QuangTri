@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+
 import {
   BrowserRouter,
   NavLink,
@@ -9,243 +10,142 @@ import {
   Routes,
 } from "react-router-dom";
 
+
 import {
-  House,
-  LayoutDashboard,
-  Map,
-  CloudSun,
-  Droplets,
-  ChartColumn,
   Satellite,
   Users,
   FileDown,
   Activity,
   LogOut,
   ShieldCheck,
-  BookOpen,
-  FileCheck,
   Menu,
   X,
-  Leaf,
 } from "lucide-react";
 
-import { AuthProvider, useAuth } from "./context/AuthContext";
+
+// ==========================================
+// AUTHENTICATION
+// ==========================================
+
+import {
+  AuthProvider,
+  useAuth,
+} from "./context/AuthContext";
+
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 
+
+// ==========================================
+// USER PAGES
+// ==========================================
+
 import HomePage from "./pages/HomePage";
+
 import Dashboard from "./pages/Dashboard";
+
 import WebGISMap from "./pages/WebGISMap";
+
 import ClimateAnalysis from "./pages/ClimateAnalysis";
+
 import DroughtMonitoring from "./pages/DroughtMonitoring";
+
 import Statistics from "./pages/Statistics";
 
-import ScientificArticles from "./pages/ScientificArticles";
-import ArticleDetail from "./pages/ArticleDetail";
-import SubmitArticle from "./pages/SubmitArticle";
+import Comparison from "./pages/Comparison";
+import ResearchAnalysis from "./pages/ResearchAnalysis";
+import DataQuality from "./pages/DataQuality";
+import TVDIResearch from "./pages/TVDIResearch";
+import FinalResearch from "./pages/FinalResearch";
+import TrendAnalysis from "./pages/TrendAnalysis";
+
+
+
+// ==========================================
+// AUTHENTICATION PAGES
+// ==========================================
 
 import Login from "./pages/Login";
+
 import Register from "./pages/Register";
 
+import VerifyEmail from "./pages/VerifyEmail";
+
+import ForgotPassword from "./pages/ForgotPassword";
+
+import ResetPassword from "./pages/ResetPassword";
+
+
+// ==========================================
+// ADMIN PAGES
+// ==========================================
+
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminSync from "./pages/admin/AdminSync";
+
 import AdminUsers from "./pages/admin/AdminUsers";
+
 import AdminAnalyses from "./pages/admin/AdminAnalyses";
+
 import AdminExports from "./pages/admin/AdminExports";
-import AdminArticles from "./pages/admin/AdminArticles";
+
+
+// ==========================================
+// CSS
+// ==========================================
 
 import "./HorizontalNav.css";
+import UserLayout from "./layouts/UserLayout";
 
-// ================================
+
+// ==========================================
 // MENU NGƯỜI DÙNG
-// ================================
+// ==========================================
 
-const userNav = [
-  {
-    path: "/home",
-    label: "Trang chủ",
-    icon: House,
-  },
-  {
-    path: "/dashboard",
-    label: "Tổng quan",
-    icon: LayoutDashboard,
-  },
-  {
-    path: "/map",
-    label: "Bản đồ WebGIS",
-    icon: Map,
-  },
-  {
-    path: "/climate",
-    label: "Phân tích khí hậu",
-    icon: CloudSun,
-  },
-  {
-    path: "/drought",
-    label: "Giám sát hạn hán",
-    icon: Droplets,
-  },
-  {
-    path: "/statistics",
-    label: "Thống kê",
-    icon: ChartColumn,
-  },
-  {
-    path: "/articles",
-    label: "Bài báo khoa học",
-    icon: BookOpen,
-  },
-  {
-    path: "/articles/submit",
-    label: "Đăng bài báo",
-    icon: FileCheck,
-  },
-];
-
-// ================================
+// ==========================================
 // MENU QUẢN TRỊ VIÊN
-// ================================
+// ==========================================
 
 const adminNav = [
+  { path: "/admin/sync", label: "Đồng bộ dữ liệu", icon: Activity },
   {
     path: "/admin",
     label: "Dashboard quản trị",
     icon: ShieldCheck,
   },
+
   {
     path: "/admin/analyses",
     label: "Quản lý phân tích",
     icon: Activity,
   },
+
   {
     path: "/admin/exports",
     label: "Quản lý xuất CSV",
     icon: FileDown,
   },
+
   {
     path: "/admin/users",
     label: "Quản lý tài khoản",
     icon: Users,
   },
-  {
-    path: "/admin/articles",
-    label: "Duyệt bài báo khoa học",
-    icon: BookOpen,
-  },
 ];
 
-// ================================
+
+// ==========================================
 // GIAO DIỆN USER - MENU NGANG
-// ================================
+// ==========================================
 
-function UserLayout() {
-  const { user, logout } = useAuth();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const initials = user?.username
-    ? user.username.slice(0, 2).toUpperCase()
-    : "U";
-
-  return (
-    <div className="horizontal-app">
-      <header className="horizontal-header">
-        <NavLink
-          to="/home"
-          className="horizontal-brand"
-          onClick={() => setMenuOpen(false)}
-        >
-          <div className="horizontal-brand-icon">
-            <Leaf size={29} strokeWidth={2.4} />
-          </div>
-
-          <div className="horizontal-brand-text">
-            <strong>WebGIS Quảng Trị</strong>
-            <small>Phân tích môi trường & biến đổi khí hậu</small>
-          </div>
-        </NavLink>
-
-        <nav
-          className={`horizontal-navigation ${
-            menuOpen ? "horizontal-navigation-open" : ""
-          }`}
-          aria-label="Điều hướng người dùng"
-        >
-          {userNav.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={
-                  item.path === "/articles" ||
-                  item.path === "/home"
-                }
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `horizontal-nav-link ${
-                    isActive ? "horizontal-nav-active" : ""
-                  }`
-                }
-              >
-                <Icon size={16} className="horizontal-nav-icon" />
-                <span>{item.label}</span>
-              </NavLink>
-            );
-          })}
-        </nav>
-
-        <div className="horizontal-header-actions">
-          <div className="horizontal-account">
-            <div className="horizontal-avatar">
-              {initials}
-            </div>
-
-            <span className="horizontal-username">
-              {user?.username}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            className="horizontal-logout"
-            onClick={logout}
-            title="Đăng xuất"
-          >
-            <LogOut size={18} />
-            <span>Đăng xuất</span>
-          </button>
-
-          <button
-            type="button"
-            className="horizontal-menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </header>
-
-      <main className="horizontal-main">
-        <Outlet />
-      </main>
-
-      <footer className="horizontal-footer">
-        <span>WebGIS Quảng Trị</span>
-        <span>Viễn thám · Google Earth Engine · GIS</span>
-      </footer>
-    </div>
-  );
-}
-
-// ================================
-// GIAO DIỆN ADMIN - GIỮ MENU DỌC
-// ================================
+// ==========================================
+// GIAO DIỆN ADMIN - MENU DỌC
+// ==========================================
 
 function AdminLayout() {
   const { user, logout } = useAuth();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const [sidebarOpen, setSidebarOpen] =
+    useState(false);
 
   const initials = user?.username
     ? user.username.slice(0, 2).toUpperCase()
@@ -253,6 +153,9 @@ function AdminLayout() {
 
   return (
     <div className="app-layout">
+
+      {/* MOBILE SIDEBAR OVERLAY */}
+
       {sidebarOpen && (
         <div
           className="sidebar-overlay"
@@ -260,27 +163,59 @@ function AdminLayout() {
         />
       )}
 
+
+      {/* ADMIN SIDEBAR */}
+
       <aside
         className={`sidebar ${
-          sidebarOpen ? "sidebar-open" : ""
+          sidebarOpen
+            ? "sidebar-open"
+            : ""
         }`}
       >
+
+        {/* SIDEBAR BRAND */}
+
         <div className="sidebar-brand">
+
           <div className="sidebar-brand-icon">
-            <Satellite size={22} color="#fff" />
+
+            <Satellite
+              size={22}
+              color="#fff"
+            />
+
           </div>
 
           <div>
-            <strong>WebGIS Quảng Trị</strong>
-            <small>Viễn thám & Khí hậu</small>
+
+            <strong>
+              WebGIS Quảng Trị
+            </strong>
+
+            <small>
+              Viễn thám & Khí hậu
+            </small>
+
           </div>
+
         </div>
+
 
         <div className="sidebar-section-label">
+
           Quản trị hệ thống
+
         </div>
 
-        <nav className="sidebar-navigation">
+
+        {/* ADMIN NAVIGATION */}
+
+        <nav
+          className="sidebar-navigation"
+          aria-label="Điều hướng quản trị"
+        >
+
           {adminNav.map((item) => {
             const Icon = item.icon;
 
@@ -291,90 +226,160 @@ function AdminLayout() {
                 end={item.path === "/admin"}
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
-                  `navigation-link${isActive ? " active" : ""}`
+                  `navigation-link${
+                    isActive
+                      ? " active"
+                      : ""
+                  }`
                 }
               >
+
                 <span className="nav-icon-wrap">
+
                   <Icon size={18} />
+
                 </span>
 
-                <span>{item.label}</span>
+                <span>
+                  {item.label}
+                </span>
+
               </NavLink>
             );
           })}
+
         </nav>
 
+
+        {/* SIDEBAR FOOTER */}
+
         <div className="sidebar-footer">
+
           <div className="sidebar-footer-title">
+
             Khu vực nghiên cứu
+
           </div>
 
           <div className="sidebar-footer-sub">
+
             Quảng Trị · Viễn thám & Khí hậu
+
           </div>
+
         </div>
+
       </aside>
 
+
+      {/* ADMIN MAIN CONTENT */}
+
       <div className="app-main">
+
+        {/* TOPBAR */}
+
         <header className="topbar">
+
           <div className="admin-topbar-left">
+
             <button
               type="button"
               className="admin-mobile-menu"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
+              onClick={() =>
+                setSidebarOpen(!sidebarOpen)
+              }
               aria-label="Mở menu quản trị"
+              aria-expanded={sidebarOpen}
             >
+
               <Menu size={22} />
+
             </button>
 
+
             <div>
+
               <div className="topbar-title">
+
                 QUẢN TRỊ HỆ THỐNG WEBGIS
+
               </div>
 
               <div className="topbar-subtitle">
-                Quản lý tài khoản, phân tích và bài báo khoa học
+
+                Quản lý tài khoản, phân tích và đánh giá môi trường
+
               </div>
+
             </div>
+
           </div>
 
+
+          {/* ADMIN ACCOUNT */}
+
           <div className="topbar-right">
+
             <div className="topbar-user-chip">
+
               <div className="user-avatar">
+
                 {initials}
+
               </div>
 
               <span className="user-name">
+
                 {user?.username}
+
               </span>
 
               <span className="user-role admin">
+
                 Admin
+
               </span>
+
             </div>
+
+
+            {/* ADMIN LOGOUT */}
 
             <button
               type="button"
               className="logout-btn"
               onClick={logout}
             >
+
               <LogOut size={15} />
+
               Đăng xuất
+
             </button>
+
           </div>
+
         </header>
 
+
+        {/* ADMIN PAGE CONTENT */}
+
         <main className="main-content">
+
           <Outlet />
+
         </main>
+
       </div>
+
     </div>
   );
 }
 
-// ================================
+
+// ==========================================
 // ĐIỀU HƯỚNG MẶC ĐỊNH
-// ================================
+// ==========================================
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
@@ -382,150 +387,275 @@ function HomeRedirect() {
   if (loading) {
     return (
       <div className="auth-loading">
+
         Đang tải...
+
       </div>
     );
   }
 
+  // Chưa đăng nhập
+
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+      />
+    );
   }
+
+  // Tài khoản ADMIN
 
   if (user.role === "ADMIN") {
-    return <Navigate to="/admin" replace />;
+    return (
+      <Navigate
+        to="/admin"
+        replace
+      />
+    );
   }
 
-  return <Navigate to="/home" replace />;
+  // Tài khoản USER
+
+  return (
+    <Navigate
+      to="/home"
+      replace
+    />
+  );
 }
 
-// ================================
+
+// ==========================================
 // ROUTES
-// ================================
+// ==========================================
 
 function AppRoutes() {
   return (
     <Routes>
+
+      {/* =================================
+          DEFAULT ROUTE
+      ================================= */}
+
       <Route
         path="/"
         element={<HomeRedirect />}
       />
+
+
+      {/* =================================
+          PUBLIC AUTHENTICATION ROUTES
+      ================================= */}
+
+
+      {/* Đăng nhập */}
 
       <Route
         path="/login"
         element={<Login />}
       />
 
+
+      {/* Đăng ký tài khoản bằng OTP */}
+
       <Route
         path="/register"
         element={<Register />}
       />
 
-      {/* USER */}
+
+      {/* Xác minh Gmail tài khoản hiện có */}
+
+      <Route
+        path="/verify-email"
+        element={<VerifyEmail />}
+      />
+
+
+      {/* Quên mật khẩu */}
+
+      <Route
+        path="/forgot-password"
+        element={<ForgotPassword />}
+      />
+
+
+      {/* Đặt lại mật khẩu */}
+
+      <Route
+        path="/reset-password"
+        element={<ResetPassword />}
+      />
+
+
+      {/* =================================
+          PROTECTED USER ROUTES
+      ================================= */}
+
       <Route
         element={
           <ProtectedRoute roles={["USER"]} />
         }
       >
+
         <Route element={<UserLayout />}>
+
+          {/* Trang chủ */}
+
           <Route
             path="/home"
             element={<HomePage />}
           />
+
+
+          {/* Tổng quan */}
 
           <Route
             path="/dashboard"
             element={<Dashboard />}
           />
 
+
+          {/* Bản đồ WebGIS */}
+
           <Route
             path="/map"
             element={<WebGISMap />}
           />
+
+
+          {/* Phân tích khí hậu */}
 
           <Route
             path="/climate"
             element={<ClimateAnalysis />}
           />
 
+
+          {/* Giám sát hạn hán */}
+
           <Route
             path="/drought"
             element={<DroughtMonitoring />}
           />
+
+
+          {/* Thống kê */}
 
           <Route
             path="/statistics"
             element={<Statistics />}
           />
 
-          <Route
-            path="/articles"
-            element={<ScientificArticles />}
-          />
+
+          {/* So sánh và đánh giá */}
 
           <Route
-            path="/articles/submit"
-            element={<SubmitArticle />}
+            path="/comparison"
+            element={<Comparison />}
           />
-
           <Route
-            path="/articles/:id"
-            element={<ArticleDetail />}
-          />
+  path="/research"
+  element={<ResearchAnalysis />}
+/>
+<Route
+  path="/data-quality"
+  element={<DataQuality />}
+/>
+<Route
+  path="/tvdi-research"
+  element={<TVDIResearch />}
+/>
+<Route
+  path="/trend-analysis"
+  element={<TrendAnalysis />}
+/>
+<Route path="/final-research" element={<FinalResearch />} />
+
         </Route>
+
       </Route>
 
-      {/* ADMIN */}
+
+      {/* =================================
+          PROTECTED ADMIN ROUTES
+      ================================= */}
+
       <Route
         element={
           <ProtectedRoute roles={["ADMIN"]} />
         }
       >
+
         <Route element={<AdminLayout />}>
+
+          {/* Dashboard quản trị */}
+
           <Route
             path="/admin"
             element={<AdminDashboard />}
           />
+
+
+          {/* Quản lý tài khoản */}
 
           <Route
             path="/admin/users"
             element={<AdminUsers />}
           />
 
+
+          {/* Quản lý phân tích */}
+
           <Route
             path="/admin/analyses"
             element={<AdminAnalyses />}
           />
 
+
+          {/* Quản lý xuất CSV */}
+
           <Route
             path="/admin/exports"
             element={<AdminExports />}
           />
+          <Route path="/admin/sync" element={<AdminSync />} />
 
-          <Route
-            path="/admin/articles"
-            element={<AdminArticles />}
-          />
         </Route>
+
       </Route>
+
+
+      {/* =================================
+          FALLBACK ROUTE
+      ================================= */}
 
       <Route
         path="*"
         element={<HomeRedirect />}
       />
+
     </Routes>
   );
 }
 
-// ================================
-// APP
-// ================================
+
+// ==========================================
+// MAIN APPLICATION
+// ==========================================
 
 export default function App() {
   return (
     <BrowserRouter>
+
       <AuthProvider>
+
         <AppRoutes />
+
       </AuthProvider>
+
     </BrowserRouter>
   );
 }

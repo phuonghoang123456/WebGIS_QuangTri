@@ -1,18 +1,29 @@
-
-# Node.js / React
+# ========================================
+# Frontend - React / Vite / Node.js
+# ========================================
 node_modules/
 dist/
 .vite/
+coverage/
+npm-debug.log*
 
-# Python / Django / Flask
+# ========================================
+# Backend - Python / Flask
+# ========================================
 venv/
 .venv/
 __pycache__/
 *.pyc
 *.pyo
-db.sqlite3
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Environment / secrets
+# ========================================
+# Environment and security
+# ========================================
 .env
 .env.*
 !.env.example
@@ -20,14 +31,22 @@ db.sqlite3
 *.key
 service-account*.json
 credentials.json
+client_secret*.json
 
-# Local databases / backups
+# ========================================
+# Local databases and backups
+# ========================================
+db.sqlite3
 *.sqlite3
 *.sql.gz
 *.backup
 *.dump
+*.bak
+*.tmp
 
-# GIS large data
+# ========================================
+# GIS large datasets
+# ========================================
 *.tif
 *.tiff
 *.gpkg
@@ -36,31 +55,37 @@ credentials.json
 *.dbf
 *.prj
 
-# QGIS temporary files
+# ========================================
+# QGIS temporary files and metadata
+# ========================================
 *.qgz~
 *.qgs~
+*.qmd
 
-# Editors / OS
+# ========================================
+# Logs and runtime files
+# ========================================
+*.log
+logs/
+*.pid
+
+# ========================================
+# User uploads
+# ========================================
+instance/article_pdfs/
+uploads/
+
+# ========================================
+# Editors and operating systems
+# ========================================
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Logs
-*.log
-logs/
-# User-uploaded scientific articles
-instance/article_pdfs/
-
-# Other user uploads
-uploads/
-
-# QGIS metadata
-*.qmd
-
-# Python testing cache
-.pytest_cache/
-.mypy_cache/
-
-# Frontend test coverage
-coverage/
+# ========================================
+# Compressed project archives
+# ========================================
+*.zip
+*.rar
+*.7z

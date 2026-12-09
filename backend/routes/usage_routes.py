@@ -1,208 +1,70 @@
-
 from flask import Blueprint, jsonify, request
-from flask_jwt_extended import jwt_required, get_jwt_identity
-from sqlalchemy import text
+from sqlalchemy import func, select
 
-from backend.extensions import db
+from backend.extensions import db, limiter
+from backend.models.comparison import UsageEvent
 from backend.models.user import User
+from backend.security.permissions import current_user, login_required, role_required
 
-usage_bp = Blueprint("usage_tracking", __name__)
-
-
-def current_user():
-    try:
-        user_id = int(get_jwt_identity())
-        return db.session.get(User, user_id)
-    except (TypeError, ValueError):
-        return None
+usage_bp = Blueprint('usage_tracking', __name__)
+VALID_TYPES = ('ndvi', 'lst', 'tvdi', 'climate', 'comparison')
+VALID_KINDS = ('analysis', 'csv_export')
 
 
-def require_admin():
-    user = current_user()
-
-    if not user or not user.is_active:
-        return None
-
-    if user.role != "ADMIN":
-        return None
-
-    return user
-
-
-@usage_bp.post("/api/usage/events")
-@jwt_required()
+@usage_bp.post('/api/usage/events')
+@login_required
+@limiter.limit('60 per minute')
 def create_usage_event():
-    user = current_user()
-
-    if not user or not user.is_active:
-        return jsonify(
-            message="Tài khoản không hợp lệ."
-        ), 403
-
-    payload = request.get_json(silent=True) or {}
-
-    kind = payload.get("kind")
-    analysis_type = str(
-        payload.get("analysis_type", "")
-    ).lower()
-
-    details = str(payload.get("details", ""))[:500]
-
-    valid_kinds = ("analysis", "csv_export")
-    valid_types = ("ndvi", "lst", "tvdi", "climate")
-
-    if kind not in valid_kinds:
-        return jsonify(
-            message="Loại hoạt động không hợp lệ."
-        ), 400
-
-    if analysis_type not in valid_types:
-        return jsonify(
-            message="Loại phân tích không hợp lệ."
-        ), 400
-
-    db.session.execute(
-        text("""
-            INSERT INTO public.usage_events
-                (user_id, kind, analysis_type, details)
-            VALUES
-                (:user_id, :kind, :analysis_type, :details)
-        """),
-        {
-            "user_id": user.id,
-            "kind": kind,
-            "analysis_type": analysis_type,
-            "details": details,
-        },
-    )
-
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(message='Dữ liệu JSON không hợp lệ.'), 400
+    kind, analysis_type = payload.get('kind'), payload.get('analysis_type')
+    details = payload.get('details', '')
+    if kind not in VALID_KINDS or analysis_type not in VALID_TYPES or not isinstance(details, str):
+        return jsonify(message='Loại hoạt động hoặc chi tiết không hợp lệ.'), 400
+    if kind == 'analysis' and analysis_type == 'comparison':
+        return jsonify(message='Lượt so sánh được ghi nhận tự động ở máy chủ.'), 400
+    db.session.add(UsageEvent(user_id=current_user().id, kind=kind, analysis_type=analysis_type,
+                             details=details[:500]))
     db.session.commit()
-
-    return jsonify(
-        message="Đã ghi nhận hoạt động."
-    ), 201
+    return jsonify(message='Đã ghi nhận hoạt động.'), 201
 
 
-@usage_bp.get("/api/admin/usage/summary")
-@jwt_required()
+@usage_bp.get('/api/admin/usage/summary')
+@role_required('ADMIN')
 def usage_summary():
-    if not require_admin():
-        return jsonify(
-            message="Không có quyền truy cập."
-        ), 403
-
-    rows = db.session.execute(
-        text("""
-            SELECT kind, analysis_type, COUNT(*) AS total
-            FROM public.usage_events
-            GROUP BY kind, analysis_type
-        """)
-    ).mappings().all()
-
-    by_type = {
-        "ndvi": 0,
-        "lst": 0,
-        "tvdi": 0,
-        "climate": 0,
-    }
-
-    analyses_total = 0
-    exports_total = 0
-
-    for row in rows:
-        if row["kind"] == "analysis":
-            analyses_total += row["total"]
-            by_type[row["analysis_type"]] = row["total"]
-
-        elif row["kind"] == "csv_export":
-            exports_total += row["total"]
-
-    users = db.session.execute(
-        text("""
-            SELECT
-                COUNT(*) AS total,
-                COUNT(*) FILTER (
-                    WHERE is_active = TRUE
-                ) AS active
-            FROM public.users
-        """)
-    ).mappings().one()
-
-    return jsonify(
-        analyses_total=analyses_total,
-        exports_total=exports_total,
-        by_type=by_type,
-        users_total=users["total"],
-        users_active=users["active"],
-    )
+    rows = db.session.execute(select(UsageEvent.kind, UsageEvent.analysis_type, func.count())
+                              .group_by(UsageEvent.kind, UsageEvent.analysis_type)).all()
+    by_type = dict.fromkeys(VALID_TYPES, 0)
+    analyses_total = exports_total = 0
+    for kind, analysis_type, count in rows:
+        if kind == 'analysis':
+            analyses_total += count
+            by_type[analysis_type] = count
+        elif kind == 'csv_export':
+            exports_total += count
+    return jsonify(analyses_total=analyses_total, exports_total=exports_total, by_type=by_type,
+                   users_total=User.query.count(), users_active=User.query.filter_by(is_active=True).count())
 
 
-@usage_bp.get("/api/admin/usage/events")
-@jwt_required()
+@usage_bp.get('/api/admin/usage/events')
+@role_required('ADMIN')
 def usage_events():
-    if not require_admin():
-        return jsonify(
-            message="Không có quyền truy cập."
-        ), 403
-
-    kind = request.args.get("kind", "analysis")
-
-    if kind not in ("analysis", "csv_export"):
-        return jsonify(
-            message="Loại sự kiện không hợp lệ."
-        ), 400
-
+    kind = request.args.get('kind', 'analysis')
+    if kind not in VALID_KINDS:
+        return jsonify(message='Loại sự kiện không hợp lệ.'), 400
     try:
-        limit = min(
-            200,
-            max(1, int(request.args.get("limit", 100)))
-        )
+        limit = min(200, max(1, int(request.args.get('limit', 100))))
     except ValueError:
-        return jsonify(
-            message="Giới hạn không hợp lệ."
-        ), 400
-
-    rows = db.session.execute(
-        text("""
-            SELECT
-                e.id,
-                e.created_at,
-                e.kind,
-                e.analysis_type,
-                e.details,
-                u.username
-            FROM public.usage_events e
-            LEFT JOIN public.users u
-                ON u.id = e.user_id
-            WHERE e.kind = :kind
-            ORDER BY e.created_at DESC, e.id DESC
-            LIMIT :limit
-        """),
-        {"kind": kind, "limit": limit},
-    ).mappings().all()
-
-    total = db.session.execute(
-        text("""
-            SELECT COUNT(*)
-            FROM public.usage_events
-            WHERE kind = :kind
-        """),
-        {"kind": kind},
-    ).scalar_one()
-
-    events = [
-        {
-            "id": row["id"],
-            "created_at": row["created_at"].isoformat(),
-            "kind": row["kind"],
-            "analysis_type": row["analysis_type"],
-            "details": row["details"],
-            "username": row["username"],
-        }
-        for row in rows
-    ]
-
+        return jsonify(message='Giới hạn không hợp lệ.'), 400
+    rows = db.session.execute(select(UsageEvent, User.username)
+                              .outerjoin(User, User.id == UsageEvent.user_id)
+                              .where(UsageEvent.kind == kind)
+                              .order_by(UsageEvent.created_at.desc(), UsageEvent.id.desc())
+                              .limit(limit)).all()
     return jsonify(
-        total=total,
-        events=events,
+        total=UsageEvent.query.filter_by(kind=kind).count(),
+        events=[{'id': row.id, 'created_at': row.created_at.isoformat(), 'kind': row.kind,
+                 'analysis_type': row.analysis_type, 'details': row.details, 'username': username}
+                for row, username in rows],
     )

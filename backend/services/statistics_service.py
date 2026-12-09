@@ -1,4 +1,4 @@
-﻿
+
 import logging
 from datetime import date, timedelta
 
@@ -34,9 +34,9 @@ def normalize_dates(
 ):
     year = int(year)
 
-    if not 2013 <= year <= 2025:
+    if not 2010 <= year <= 2025:
         raise ValueError(
-            "Năm phải nằm trong khoảng 2013–2025."
+            "Năm phải nằm trong khoảng 2010–2025."
         )
 
     if start_date is None:

@@ -1,0 +1,11 @@
+{
+    "year": 2022,
+    "month": 6,
+    "period": "2022-06",
+    "status": "SUCCESS",
+    "source_status": "SUCCESS",
+    "sample_count": 2648,
+    "joint_coverage_percent": 58.72779170478872,
+    "scale_m": 926.6254331387497,
+    "random_seed": 42
+}

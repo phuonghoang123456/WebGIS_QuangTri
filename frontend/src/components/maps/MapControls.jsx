@@ -11,7 +11,7 @@ import {
 } from "../../services/mapLayers";
 
 const YEARS = Array.from(
-  { length: 2025 - 2013 + 1 },
+  { length: 2025 - 2010 + 1 },
   (_, i) => 2025 - i
 );
 

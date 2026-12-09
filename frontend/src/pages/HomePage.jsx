@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  BookOpen,
+  GitCompareArrows,
   ChartColumn,
   CloudSun,
   Droplets,
@@ -58,12 +58,12 @@ const features = [
     to: "/statistics",
   },
   {
-    title: "Bài báo khoa học",
-    subtitle: "Chia sẻ nghiên cứu",
-    description: "Đọc và gửi bài báo khoa học để quản trị viên xét duyệt.",
-    icon: BookOpen,
+    title: "So sánh & đánh giá",
+    subtitle: "Hai khoảng thời gian",
+    description: "Đối chiếu số liệu khí hậu, viễn thám và tham khảo nhận xét có nguồn bằng Gemini.",
+    icon: GitCompareArrows,
     tone: "purple",
-    to: "/articles",
+    to: "/comparison",
   },
 ];
 
@@ -78,7 +78,7 @@ const info = [
   {
     title: "Nguồn dữ liệu",
     description:
-      "Kết hợp dữ liệu viễn thám Landsat, thông tin khí hậu ERA5-Land và Google Earth Engine.",
+      "Kết hợp dữ liệu viễn thám MODIS, thông tin khí hậu ERA5-Land và Google Earth Engine.",
     icon: Layers,
     tone: "blue",
   },
@@ -129,7 +129,7 @@ export default function HomePage() {
             <strong>Quảng Trị, Việt Nam</strong>
             <span>Phân tích dữ liệu môi trường bằng công nghệ GIS và viễn thám</span>
             <div className="webgis-home-location-divider" />
-            <small>Nguồn dữ liệu: Landsat · ERA5-Land · GEE</small>
+            <small>Nguồn dữ liệu: MODIS · ERA5-Land · GEE</small>
           </div>
         </div>
       </section>
@@ -204,7 +204,7 @@ export default function HomePage() {
         </section>
         <footer className="webgis-home-footer">
           <span>WebGIS Quảng Trị · Hệ thống phân tích môi trường và khí hậu</span>
-          <Link to="/articles">Khám phá bài báo khoa học</Link>
+          <Link to="/comparison">So sánh hai khoảng thời gian</Link>
         </footer>
       </div>
     </div>

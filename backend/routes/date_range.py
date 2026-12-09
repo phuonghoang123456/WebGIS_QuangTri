@@ -2,7 +2,7 @@ from datetime import date, timedelta
 from flask import request
 
 
-def parse_period(min_year=2013, max_year=2025):
+def parse_period(min_year=2010, max_year=2025):
     start_raw = request.args.get("start_date")
     end_raw = request.args.get("end_date")
     if bool(start_raw) != bool(end_raw):

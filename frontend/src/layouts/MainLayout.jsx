@@ -3,6 +3,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
 
 const menuItems = [
+  { path: "/comparison", icon: "📊", label: "So sánh & đánh giá" },
   {
     path: "/",
     icon: "📊",

@@ -1,0 +1,42 @@
+{
+    "year": 2022,
+    "month": 10,
+    "period": "2022-10",
+    "sampling": {
+        "status": "NO_VALID_PIXELS",
+        "year": 2022,
+        "month": 10,
+        "period": "2022-10",
+        "start_date": "2022-10-01",
+        "end_date_exclusive": "2022-11-01",
+        "ndvi_source": "MODIS MOD13Q1",
+        "lst_source": "MODIS MOD11A2",
+        "crs": "SR-ORG:6974",
+        "scale_m": 926.6254331387497,
+        "minimum_ndvi": 0.1,
+        "maximum_ndvi": 1.0,
+        "total_area_km2": 4799.726003564219,
+        "joint_valid_area_km2": 0.0,
+        "eligible_area_km2": 0.0,
+        "joint_coverage_percent": 0.0,
+        "eligible_coverage_percent": 0.0,
+        "eligible_pixel_count": 0,
+        "maximum_samples": 4500,
+        "sample_count": 0,
+        "minimum_sample_count": 300,
+        "random_seed": 42,
+        "statistics": null,
+        "warnings": [
+            "Joint coverage below 50 percent",
+            "Insufficient samples for preliminary edge fitting"
+        ]
+    },
+    "regression": null,
+    "sample_statistics": null,
+    "spatial_statistics": null,
+    "warnings": [
+        "Joint coverage below 50 percent",
+        "Insufficient samples for preliminary edge fitting"
+    ],
+    "status": "NO_VALID_PIXELS"
+}

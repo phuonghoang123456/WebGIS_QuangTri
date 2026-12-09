@@ -1,5 +1,5 @@
 ﻿
-from flask import Blueprint, jsonify
+from flask import Blueprint, current_app, jsonify
 
 from backend.services.gee_service import (
     get_boundary_geojson,
@@ -18,10 +18,8 @@ def boundary():
         return jsonify(
             get_boundary_geojson()
         )
-    except Exception as exc:
-        return jsonify(
-            error=str(exc)
-        ), 500
+    except Exception:
+        return jsonify(error="Không thể lấy dữ liệu GEE. Hãy kiểm tra cấu hình và thử lại."), 503
 
 
 @gee_bp.get(
@@ -34,7 +32,5 @@ def boundary_statistics():
             name="Quang Tri",
             version="pre-2025",
         )
-    except Exception as exc:
-        return jsonify(
-            error=str(exc)
-        ), 500
+    except Exception:
+        return jsonify(error="Không thể lấy dữ liệu GEE. Hãy kiểm tra cấu hình và thử lại."), 503

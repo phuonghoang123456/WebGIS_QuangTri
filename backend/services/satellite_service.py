@@ -1,5 +1,5 @@
 
-from datetime import date
+from datetime import date, timedelta
 
 import ee
 
@@ -56,9 +56,9 @@ def normalize_period(
 ):
     year = int(year)
 
-    if not 2013 <= year <= 2025:
+    if not 2010 <= year <= 2025:
         raise ValueError(
-            "Landsat 8/9 hỗ trợ giai đoạn 2013–2025."
+            "MODIS hỗ trợ giai đoạn 2010–2025."
         )
 
     if start_date is None:
@@ -75,9 +75,9 @@ def normalize_period(
             "Ngày bắt đầu phải trước ngày kết thúc."
         )
 
-    if start.year < 2013 or end.year > 2026:
+    if start.year < 2010 or end > date(2026, 1, 1):
         raise ValueError(
-            "Khoảng thời gian phải thuộc 2013–2025."
+            "Khoảng thời gian phải thuộc 2010–2025."
         )
 
     return start.isoformat(), end.isoformat()
@@ -124,61 +124,36 @@ def mask_scale(image):
     )
 
 
-def images(
-    year,
-    start_date=None,
-    end_date=None,
-):
+def modis_composites(start_date, end_date, indices=("ndvi", "lst")):
+    from backend.services.modis_service import prepare_ndvi, prepare_lst
+    from backend.services.data_harmonization_service import get_weighted_composite
     initialize_gee()
-
-    start_date, end_date = normalize_period(
-        year,
-        start_date,
-        end_date,
-    )
-
     geom = get_quangtri_geometry()
+    output, counts = {}, {}
+    for key, dataset, raw_band, band, days, prepare in (
+        ("ndvi", "MODIS/061/MOD13Q1", "NDVI", "NDVI", 16, prepare_ndvi),
+        ("lst", "MODIS/061/MOD11A2", "LST_Day_1km", "LST", 8, prepare_lst),
+    ):
+        if key not in indices:
+            continue
+        search = (date.fromisoformat(start_date) - timedelta(days=days-1)).isoformat()
+        raw = ee.ImageCollection(dataset).filterBounds(geom).filterDate(search, end_date)
+        counts[key] = raw.size().getInfo()
+        if not counts[key]:
+            raise ValueError(f"Khong co anh MODIS {band} trong khoang da chon.")
+        projection = ee.Image(raw.first()).select(raw_band).projection()
+        output[key] = get_weighted_composite(raw.map(prepare), band, start_date, end_date, days, projection)
+    return output, counts
 
-    collection = ee.ImageCollection(
-        "LANDSAT/LC08/C02/T1_L2"
-    )
 
-    if int(end_date[:4]) >= 2021:
-        collection = collection.merge(
-            ee.ImageCollection(
-                "LANDSAT/LC09/C02/T1_L2"
-            )
-        )
-
-    collection = (
-        collection
-        .filterBounds(geom)
-        .filterDate(
-            start_date,
-            end_date,
-        )
-        .filter(
-            ee.Filter.eq(
-                "PROCESSING_LEVEL",
-                "L2SP",
-            )
-        )
-    )
-
-    count = collection.size().getInfo()
-
-    if count == 0:
-        raise ValueError(
-            "Không có ảnh Landsat L2SP "
-            f"từ {start_date} đến {end_date}."
-        )
-
-    return (
-        collection
-        .map(mask_scale)
-        .median()
-        .clip(geom)
-    )
+def paired_modis(start_date, end_date):
+    output, counts = modis_composites(start_date, end_date)
+    ndvi, lst = output["ndvi"], output["lst"]
+    projection = lst.projection()
+    coverage = ndvi.mask().unmask(0, False).setDefaultProjection(ndvi.projection()).reduceResolution(ee.Reducer.mean(), maxPixels=1024).reproject(crs=projection)
+    ndvi = ndvi.reduceResolution(ee.Reducer.mean(), maxPixels=1024).reproject(crs=projection).updateMask(coverage.gte(0.5))
+    joint = ndvi.mask().And(lst.mask())
+    return ndvi.addBands(lst).updateMask(joint).clip(get_quangtri_geometry()), counts
 
 
 def calculate_tvdi(ndvi, lst):
@@ -224,7 +199,7 @@ def calculate_tvdi(ndvi, lst):
                 [5, 95]
             ),
             geometry=geom,
-            scale=600,
+            scale=1000,
             bestEffort=True,
             maxPixels=1e10,
             tileScale=4,
@@ -351,49 +326,12 @@ def layer(
             "Chỉ số phải là ndvi, lst hoặc tvdi."
         )
 
-    image = images(
-        year,
-        start_date,
-        end_date,
-    )
-
-    red = image.select("SR_B4")
-    nir = image.select("SR_B5")
-
-    # Tránh các pixel không có phản xạ
-    # hợp lệ và mẫu số quá nhỏ.
-    valid_reflectance = (
-        red.gt(0)
-        .And(nir.gt(0))
-        .And(
-            red.add(nir).abs().gt(0.0001)
-        )
-    )
-
-    ndvi = (
-        nir.subtract(red)
-        .divide(
-            nir.add(red).where(
-                valid_reflectance.Not(),
-                1,
-            )
-        )
-        .updateMask(valid_reflectance)
-        .rename("NDVI")
-    )
-
-    lst = image.select("LST")
-
-    if index == "ndvi":
-        return ndvi
-
-    if index == "lst":
-        return lst
-
-    return calculate_tvdi(
-        ndvi,
-        lst,
-    )
+    start_date, end_date = normalize_period(year, start_date, end_date)
+    if index in ("ndvi", "lst"):
+        output, _ = modis_composites(start_date, end_date, (index,))
+        return output[index].clip(get_quangtri_geometry())
+    image, _ = paired_modis(start_date, end_date)
+    return calculate_tvdi(image.select("NDVI"), image.select("LST"))
 
 
 def tiles(
@@ -438,7 +376,7 @@ def tiles(
         ].url_format,
         "visualization": visualization,
         "source": (
-            "Landsat 8/9 Collection 2 Level 2, "
+            "MODIS MOD13Q1 / MOD11A2, "
             "Google Earth Engine"
         ),
     }
@@ -476,7 +414,7 @@ def statistics(
         "tvdi": "TVDI",
     }[index]
 
-    scale = 600 if index == "tvdi" else 300
+    scale = 250 if index == "ndvi" else 1000
 
     result = image.reduceRegion(
         reducer=(

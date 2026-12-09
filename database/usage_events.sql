@@ -1,4 +1,3 @@
-
 CREATE TABLE IF NOT EXISTS public.usage_events (
     id BIGSERIAL PRIMARY KEY,
 
@@ -12,7 +11,7 @@ CREATE TABLE IF NOT EXISTS public.usage_events (
     analysis_type VARCHAR(20) NOT NULL
         CHECK (
             analysis_type IN (
-                'ndvi', 'lst', 'tvdi', 'climate'
+                'ndvi', 'lst', 'tvdi', 'climate', 'comparison'
             )
         ),
 
