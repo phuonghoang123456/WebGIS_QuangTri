@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {fmt,monthly,highlights} from "../frontend/src/pages/outlookFacts.mjs";
+const days=[3.2,4.6,6,35.1,27.5,3.5,0].map((rain,i)=>({rain,date:"2026-12-"+(i+22),gust:[31.3,28.4,31.7,44.6,52.6,43.6,31.7][i],prob:[45,86,49,99,100,76,12][i]}));
+const summary=highlights(days);
+assert.deepEqual(summary.alerts.map(a=>[a.date,a.level]),[["2026-12-23","watch"],["2026-12-25","watch"],["2026-12-26","threshold"]]);
+assert.equal(summary.tips.length,2);
+assert.equal(highlights([{rain:null,gust:null,high:null,prob:null}]).alerts.length,0);
+assert.equal(highlights([{rain:50,high:35,gust:50,code:95}]).alerts[0].tags.length,4);
+const m=monthly({indicator:"rainfall",test_metrics:{mae:93.345435},forecast:[{prediction:172.619286,baseline:175.632739},{prediction:500,calendar_status:"ELAPSED"}]});
+assert.equal(fmt(m.delta),"-3,01");
+assert.equal(fmt(m.pct),"-1,72");
+assert.equal(fmt(m.mae),"93,35");
+assert.equal(m.small,true);
+assert.equal(fmt(null),"—");
+console.log("UI calculations OK");

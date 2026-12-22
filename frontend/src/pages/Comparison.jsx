@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ArrowLeftRight, CheckCircle2, Download, ExternalLink, GitCompareArrows, Info, LoaderCircle, Sparkles, Upload } from "lucide-react";
+import { ArrowLeftRight, CheckCircle2, Download, ExternalLink, GitCompareArrows, Info, LoaderCircle, Sparkles, TrendingUp, Upload } from "lucide-react";
 import api from "../services/api";
 import { downloadCsv } from "../utils/csv";
 import "./Comparison.css";
+import ForecastPanel from "./ForecastPanel";
 
 const COLORS = { a: "#087d76", b: "#c8731d", observed: "#087d76", model: "#6b5bc2" };
 const INITIAL_PERIODS = { a: { start_date: "2020-01-01", end_date: "2020-12-31" }, b: { start_date: "2025-01-01", end_date: "2025-12-31" } };
@@ -193,6 +194,7 @@ function ObservationValidation({ comparison, revision, onValidated, registerCont
 }
 
 export default function Comparison() {
+  const [view, setView] = useState("comparison");
   const [periods, setPeriods] = useState(INITIAL_PERIODS);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -315,6 +317,11 @@ export default function Comparison() {
   return (
     <div className="page comparison-page">
       <header className="page-header comparison-header"><div><span className="comparison-kicker">QUẢNG TRỊ · RANH GIỚI TRƯỚC NĂM 2025</span><h1>So sánh & đánh giá</h1><p>Đối chiếu hai khoảng thời gian bằng số liệu khí hậu, viễn thám và nguồn tham khảo.</p></div><div className="comparison-header-icon"><GitCompareArrows size={32} aria-hidden="true" /></div></header>
+      <nav className="comparison-mode-nav" aria-label="Chế độ phân tích">
+        <button type="button" aria-pressed={view === "comparison"} onClick={() => setView("comparison")}><GitCompareArrows size={18} />So sánh và đánh giá</button>
+        <button type="button" aria-pressed={view === "forecast"} onClick={() => setView("forecast")}><TrendingUp size={18} />Dự báo xu hướng</button>
+      </nav>
+      <div className="comparison-mode-content" hidden={view !== "comparison"}>
       <form className="panel comparison-period-form" onSubmit={compare}>
         <div className="comparison-periods">{["a", "b"].map((id) => <fieldset key={id} className={`comparison-period comparison-period-${id}`}><legend><span>{id.toUpperCase()}</span>{id === "a" ? "Khoảng thời gian tham chiếu" : "Khoảng thời gian đối chiếu"}</legend><div className="comparison-date-row">
           <label className="comparison-field" htmlFor={`period-${id}-start`}>Từ ngày<input id={`period-${id}-start`} type="date" min="2010-01-01" max={maxDate} required value={periods[id].start_date} onChange={(e) => updatePeriod(id, "start_date", e.target.value)} /></label>
@@ -363,6 +370,8 @@ export default function Comparison() {
           <p className="comparison-small">Kết quả tạo lúc {result.created_at ? new Date(result.created_at).toLocaleString("vi-VN") : "—"}. Khả năng lấy số liệu phụ thuộc thời gian cập nhật nguồn và pixel hợp lệ sau lọc mây.</p>
         </section>
       </>}
+      </div>
+      <div className="comparison-mode-content" hidden={view !== "forecast"}><ForecastPanel /></div>
     </div>
   );
 }

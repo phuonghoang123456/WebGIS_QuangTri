@@ -144,7 +144,6 @@ WebGIS_QuangTri/
 └── README.md
 ```
 
-Cấu trúc trên phản ánh việc sắp xếp scripts/tests sau bản ZIP; lược bỏ các tệp phụ và thư mục sinh tự động.
 
 ## 7. Cài đặt
 
@@ -163,7 +162,6 @@ python -m pip install -r backend/requirements.txt
 python -m pip install numpy pandas scipy matplotlib
 ```
 
-Nhóm thư viện cuối phục vụ các script nghiên cứu/biểu đồ. Với dự án đã cài đặt, không cần tạo lại venv.
 
 ### 7.3. PostgreSQL
 
@@ -173,13 +171,12 @@ Tạo role `webgis_app` có mật khẩu riêng và database `webgis_quangtri` t
 CREATE EXTENSION IF NOT EXISTS postgis;
 ```
 
-**Quan trọng:** các SQL lịch sử trong `database/` có thể chứa bảng đã loại bỏ. Không chạy toàn bộ các tệp SQL cũ một cách máy móc. Để triển khai sạch, cần schema đã đối chiếu với 10 bảng ứng dụng ở mục 9, bao gồm quyền truy cập, sequence, khóa và dữ liệu ranh giới. Bản ZIP được đối chiếu chưa chứng minh có một script khởi tạo sạch hoàn chỉnh. Có thể xuất schema hiện hành từ máy đang vận hành:
 
 ```powershell
 & "C:\Program Files\PostgreSQL\17\bin\pg_dump.exe" -U postgres -d webgis_quangtri --schema-only --no-owner --no-privileges -f database/schema_current.sql
 ```
 
-Schema-only không chứa bản ghi ranh giới hay dữ liệu nghiệp vụ; cần nạp riêng dữ liệu GIS cần thiết và cấp quyền cho role ứng dụng. Không đưa dữ liệu tài khoản, OTP hoặc mật khẩu lên GitHub.
+
 
 ### 7.4. Biến môi trường Backend
 
@@ -211,7 +208,7 @@ SMTP_PASSWORD=YOUR_APP_PASSWORD
 SMTP_FROM_EMAIL=YOUR_GMAIL
 ```
 
-Thay toàn bộ giá trị mẫu. Tạo JWT secret mới, không sử dụng secret có sẵn trong mẫu cũ. Chọn Gemini model thực sự khả dụng với API key. Gmail cần xác minh hai bước và mật khẩu ứng dụng nếu tài khoản hỗ trợ.
+
 
 ### 7.5. Google Earth Engine và Frontend
 
@@ -235,7 +232,7 @@ VITE_API_URL=http://127.0.0.1:5000
 VITE_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
 ```
 
-Google Client ID phải khớp Backend. Không đặt Gemini key, SMTP password hoặc JWT secret trong biến `VITE_*`.
+
 
 ### 7.6. Khởi tạo đồng bộ và tài khoản quản trị
 
@@ -246,7 +243,7 @@ python -m scripts.workers.run_sync_worker --init
 python -m flask --app backend.app create-admin
 ```
 
-Chỉ tạo admin khi cần; nhập mật khẩu tối thiểu 12 ký tự theo yêu cầu CLI. Với database cũ thiếu cột OTP, kiểm tra migration `backend/migrate_otp.py` và quyền sở hữu bảng trước khi thực hiện.
+
 
 ## 8. Khởi chạy hệ thống (Windows PowerShell)
 
@@ -292,7 +289,7 @@ Nếu dùng bản ZIP trước khi sắp xếp thư mục, lệnh tương ứng 
 
 ## 9. Cơ sở dữ liệu
 
-Theo danh sách PostgreSQL và ERD sau khi dọn bảng, schema public có **11 bảng**, gồm **10 bảng ứng dụng/GIS** và **1 bảng kỹ thuật PostGIS**.
+schema public có **11 bảng**, gồm **10 bảng ứng dụng/GIS** và **1 bảng kỹ thuật PostGIS**.
 
 | Bảng | Vai trò |
 |---|---|
@@ -308,7 +305,7 @@ Theo danh sách PostgreSQL và ERD sau khi dọn bảng, schema public có **11 
 | quangtri_boundary_pre2025 | Ranh giới GIS lưu trong PostgreSQL |
 | spatial_ref_sys | Bảng hệ tọa độ kỹ thuật của PostGIS |
 
-`users` có quan hệ khóa ngoại với `comparisons`, `usage_events`, `otp_verifications` và `password_reset_tokens`. Các bảng còn lại không có quan hệ FK trực tiếp trong ERD đã cung cấp. Không xóa `spatial_ref_sys`.
+
 
 Kết quả nghiên cứu lịch sử chủ yếu lưu trong CSV/JSON dưới `data/`; không mô tả toàn bộ raster hoặc 192 tháng như đã nhập PostgreSQL. Ranh giới phân tích GEE lấy từ asset cấu hình, không mặc định lấy từ bảng ranh giới PostgreSQL.
 
@@ -349,7 +346,7 @@ Kết quả nghiên cứu lịch sử chủ yếu lưu trong CSV/JSON dưới `d
 | GET | /api/admin/usage/summary, /api/admin/usage/events | Nhật ký sử dụng |
 | GET/POST | /api/admin/sync | Theo dõi / yêu cầu đồng bộ |
 
-Các nhóm `{kind}` là ký hiệu rút gọn, không phải mọi giá trị đều hợp lệ. Ví dụ: quality `completeness`, `summary`, `download`; tvdi `analysis`, `scatter`, `sensitivity`, `resolution`; trends `monthly`, `annual`, `seasonal`, `analysis`; final `correlations`, `areas`, `events`, `validation`, `spatial`, `lagged`, `sensitivity`, `yearly_quality`.
+
 
 Xem danh sách route thực tế:
 

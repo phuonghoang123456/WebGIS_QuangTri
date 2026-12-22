@@ -1,0 +1,61 @@
+.qt-weather{color:#233f39;font-size:14px;line-height:1.6;min-width:0}
+.qt-weather p{margin:10px 0 14px;line-height:1.65;color:#425e58}
+.qt-weather h3{font-size:17px;line-height:1.4;margin:21px 0 11px}
+.qt-weather a{color:#066a61;text-decoration:underline;text-underline-offset:3px}
+.qt-weather .wx-top,.qt-weather .wx-actions,.qt-weather .wx-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wx-top{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #dfeae6;margin-bottom:18px}
+.qt-weather .wx-top h2{margin:0;font-size:24px;color:#183e38}
+.qt-weather .wx-top p{margin:5px 0 0;font-size:13px}
+.wx-actions select{background:white;border:1px solid #c0d3cd;color:#264b42;font:inherit;border-radius:8px;padding:9px;min-height:41px}
+.wx-values,.wx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wx-values>div,.wx-stats>div{background:#eef6f4;color:#395e57;padding:16px;border-radius:12px;font-size:13px}
+.wx-values>div:first-child{background:#fff5eb;color:#88431b}
+.wx-values>div:nth-child(2){background:#edf6fc;color:#22577b}
+.wx-values svg{float:right}
+.wx-values strong,.wx-stats b{display:block;font-variant-numeric:tabular-nums;font-size:clamp(22px,2vw,30px);margin:4px 0}
+.wx-values small{font-size:13px;font-weight:500}
+.wx-stats b{font-size:18px}
+.wx-flag{padding:12px 15px;display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:8px;border-radius:6px;border-left:4px solid}
+.wx-watch{color:#71500b;background:#fff8df;border-color:#c09931}
+.wx-threshold{color:#8d3216;background:#fff0e9;border-color:#cc562d}
+.wx-flag b{font-size:12px}
+.wx-flag strong{font-variant-numeric:tabular-nums}
+.qt-weather .wx-foot{font-size:12px;color:#526b66}
+.wx-tips ul{padding-left:20px;margin:4px 0}
+.wx-tips li{margin:5px 0}
+.wx-ai{background:#f6f4fc;color:#514084;padding:15px 18px;border-radius:10px;margin:16px 0}
+.wx-ai p{margin:5px 0;color:#443967}
+.wx-key{font-size:12px;font-weight:600;justify-content:center}
+.wx-key span:first-child{color:#b44e20}
+.wx-key span:nth-child(2){color:#006e68}
+.wx-key span:last-child{color:#336b91}
+.qt-weather summary{cursor:pointer;color:#05645b;font-weight:600;margin:10px 0}
+.qt-weather .table-wrapper{overflow:auto}
+.qt-weather .data-table th{white-space:normal;min-width:100px}
+.wx-month{border-top:1px solid #d7e3df;margin-top:22px;padding-top:22px}
+.qt-weather .wx-month h3{margin:6px 0}
+.qt-print-copy{display:none!important}
+@media(max-width:690px){
+.wx-values,.wx-stats{grid-template-columns:1fr;gap:6px}
+.wx-values>div,.wx-stats>div{padding:10px;display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}
+.wx-values strong,.wx-stats b{font-size:17px;margin:0 0 0 auto}
+.wx-values small{font-size:11px}
+.wx-flag span{flex-basis:100%}
+.qt-weather .btn{white-space:normal}
+}
+@media print{
+@page{size:A4;margin:13mm}
+body.qt-printing>*:not(.qt-print-copy){display:none!important}
+body.qt-printing,html:has(body.qt-printing){display:block!important;overflow:visible!important;height:auto!important;background:white!important;margin:0!important}
+body.qt-printing .qt-print-copy{display:block!important;width:100%!important;max-width:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;padding:0!important;font:10pt/1.4 Arial,sans-serif;print-color-adjust:exact}
+.qt-print-copy .wx-values,.qt-print-copy .wx-stats{grid-template-columns:repeat(3,1fr)}
+.qt-print-copy .wx-values>div,.qt-print-copy .wx-stats>div{display:block;padding:9px}
+.qt-print-copy .wx-plot,.qt-print-copy .wx-flag,.qt-print-copy .wx-values,.qt-print-copy .wx-tips,.qt-print-copy .wx-stats,.qt-print-copy .wx-ai,.qt-print-copy tr{break-inside:avoid}
+.qt-print-copy h3,.qt-print-copy summary{break-after:avoid}
+.qt-print-copy .recharts-wrapper,.qt-print-copy .recharts-surface{max-width:100%!important;overflow:visible!important}
+.qt-print-copy .table-wrapper{overflow:visible}
+.qt-print-copy .data-table{width:100%!important;min-width:0!important;table-layout:fixed}
+.qt-print-copy .data-table th,.qt-print-copy .data-table td{min-width:0;padding:5px 2px;font-size:9pt;white-space:normal}
+.qt-print-copy .wx-foot{font-size:9pt}
+.qt-print-copy a:after{content:" (" attr(href) ")";font-size:8pt}
+}

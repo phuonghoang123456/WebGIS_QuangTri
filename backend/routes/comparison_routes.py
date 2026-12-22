@@ -4,7 +4,8 @@ from datetime import timedelta, timezone
 
 from flask import Blueprint, current_app, jsonify, request
 from flask_jwt_extended import get_jwt_identity
-from sqlalchemy import select
+from sqlalchemy import select, text
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.extensions import db, limiter
 from backend.models.comparison import Comparison, UsageEvent
@@ -14,6 +15,10 @@ from backend.security.permissions import login_required
 from backend.services.comparison_service import compare_periods
 from backend.services.gemini_service import AssessmentUnavailable, generate_assessment
 from backend.services.reference_service import MAX_CSV_BYTES, validate_reference
+from backend.services.forecast_review import fingerprint, narrative
+from backend.services.forecast_service import (
+    ForecastDataError, HORIZONS, INDICATORS, forecast,
+)
 
 comparison_bp = Blueprint("comparison", __name__, url_prefix="/api/comparison")
 
@@ -154,3 +159,88 @@ def compare_reference(comparison_id):
     record.ai_started_at, record.ai_request_id = None, None
     db.session.commit()
     return jsonify(result)
+
+@comparison_bp.get("/forecast")
+@login_required
+@limiter.limit("30 per hour", key_func=user_bucket)
+@limiter.limit("120 per hour")
+def forecast_comparison():
+    return _forecast_response(False)
+
+
+@comparison_bp.post("/forecast/assessment")
+@login_required
+@limiter.limit("6 per hour", key_func=user_bucket)
+@limiter.shared_limit("100 per day", scope="gemini-project", key_func=lambda: "all-users")
+def forecast_assessment():
+    return _forecast_response(True)
+
+
+def _forecast_response(ai):
+    # Only accept whitelisted indicators and horizons. No client supplied evidence.
+    indicator = request.args.get("indicator", "temperature")
+    months = request.args.get("months", "6")
+    start = request.args.get("start", "now")
+    if indicator not in INDICATORS or months not in {str(h) for h in HORIZONS} or start not in ("now", "origin"):
+        return jsonify(message="Chọn chỉ số hợp lệ và khoảng 1, 3, 6, 12, 24, 36, 48 hoặc 60 tháng."), 400
+    if indicator in ("ndvi", "lst", "tvdi"):
+        layer = WebGISLayer.query.filter_by(code=indicator).first()
+        if layer is None or not layer.is_enabled:
+            return jsonify(message="Lớp dữ liệu đã bị quản trị viên tắt."), 403
+
+    rows = []
+    sync_warning = None
+    try:
+        # A missing sync table or query failure must not invalidate the historical CSV.
+        # A savepoint preserves the surrounding authenticated request transaction.
+        with db.session.begin_nested():
+            if db.session.execute(text("SELECT to_regclass('research_sync_months')")).scalar():
+                rows = db.session.execute(text(
+                    "SELECT period, payload FROM research_sync_months "
+                    "WHERE period >= '2026-01' ORDER BY period"
+                )).mappings().all()
+            else:
+                sync_warning = "Chưa khởi tạo bảng đồng bộ; chỉ sử dụng chuỗi lịch sử 2010–2025."
+    except SQLAlchemyError as error:
+        current_app.logger.warning("Forecast sync lookup failed (%s)", type(error).__name__)
+        sync_warning = "Chưa đọc được dữ liệu đồng bộ; chỉ sử dụng chuỗi lịch sử 2010–2025."
+    try:
+        result = forecast(indicator, int(months), sync_rows=rows, sync_warning=sync_warning, start=start)
+        version = fingerprint(result)
+        if not ai:
+            return jsonify(**result, version=version)
+        body = request.get_json(silent=True)
+        if not isinstance(body,dict) or set(body) not in ({"version"},{"version","site","weather_version"}) or body.get("version") != version:
+            return jsonify(message="Dữ liệu đã thay đổi. Vui lòng tính lại dự báo."), 409
+        if result["status"] != "SUCCESS":
+            return jsonify(message="Chưa đủ dữ liệu để nhận xét."), 422
+        db.session.rollback()
+        try:
+            if "site" in body:
+                from backend.services.weather_outlook import SITES,outlook
+                if not isinstance(body["site"],str) or body["site"] not in SITES:
+                    return jsonify(message="Điểm dự báo không hợp lệ."),400
+                weather=outlook(body["site"])
+                if fingerprint(weather["days"]) != body["weather_version"]:
+                    return jsonify(message="Dự báo thời tiết vừa thay đổi. Hãy cập nhật bảng 7 ngày rồi thử lại."),409
+                result["weather"]=weather
+            return jsonify(narrative(result, current_app.config))
+        except ValueError as exc:
+            return jsonify(message=str(exc)), 503
+    except ForecastDataError as error:
+        return jsonify(message=str(error)), 503
+
+
+@comparison_bp.get("/forecast/weather")
+@login_required
+@limiter.limit("60 per hour", key_func=user_bucket)
+def forecast_weather():
+    from backend.services.weather_outlook import SITES, outlook
+    site=request.args.get("site", "dongha")
+    if site not in SITES:
+        return jsonify(message="Điểm dự báo không hợp lệ."),400
+    try:
+        data=outlook(site)
+        return jsonify(**data,version=fingerprint(data["days"]))
+    except ValueError as exc:
+        return jsonify(message=str(exc)),503

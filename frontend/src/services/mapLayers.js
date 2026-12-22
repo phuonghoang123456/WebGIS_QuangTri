@@ -117,4 +117,4 @@ export function getWmsConfig(layerName) {
     transparent: true,
     version: "1.1.1",
   };
-}
+} 

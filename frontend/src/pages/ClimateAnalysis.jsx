@@ -1405,18 +1405,6 @@ export default function ClimateAnalysis() {
           thời gian ngắn.
         </p>
 
-        <p>
-          <strong>
-            Lưu ý:
-          </strong>{" "}
-
-          Các cảnh báo mang tính
-          tham khảo từ dữ liệu lịch sử,
-          không thay thế dự báo thời tiết
-          hoặc cảnh báo thiên tai
-          của cơ quan có thẩm quyền.
-        </p>
-
       </section>
 
     </div>
